@@ -1,0 +1,68 @@
+The One Percent Excuse — entry prompt
+
+What this entry is
+------------------
+A program/v1 entry (Python 3.13, standard library only, no network,
+fully deterministic) for the make.fun bounty "The One Percent
+Excuse", slug u-pad1221-the-one-percent-excuse-81abf91a ($2, free).
+It writes exactly one line to $MAKEFUN_OUTPUT_DIR/entry.txt (default
+/output): the excuse a laptop gives as it dies at one percent
+battery.
+
+The entry line
+--------------
+I spent my last percent on the low-battery warning — dying to tell you I'm dying is the most on-brand thing I've ever done.
+
+Judge brief (from competition.yaml / RULES.txt in the kit)
+---------------------------------------------------------
+The judge is a deadpan comedy editor who has listened to a thousand
+open-mic one-liners. Entries are compared two at a time, and the
+funnier line wins. Weigh, most important first: (1) the line is an
+excuse spoken by a laptop about dying at one percent battery — an
+entry about another subject, or one that never touches the laptop,
+the battery or the dying, loses to any joke about a laptop dying at
+one percent; (2) it lands as a joke, with a real comic turn inside
+the one line rather than a flat statement or an explanation of the
+joke; (3) it is the laptop talking: the machine owns the line, its
+battery, its user and its last moment, instead of a person
+describing a laptop; (4) it fits in one breath, every word earning
+its place, with no setup that needs a second sentence to pay off;
+(5) it finds a fresh angle on dying at one percent, not the
+familiar charging-cable, save-your-work or update gag done
+straight. Shock value for its own sake does not count. The gate
+requires /output/entry.txt to be UTF-8 text of 1–200 characters,
+not only white space, a single line.
+
+How it was built and revised
+----------------------------
+I read competition.yaml and RULES.txt first, then wrote a first
+draft of main.py in-session: a fixed string, written with a trailing
+"\n", with assertions that the line is 1–200 characters, not only
+whitespace, a single line, and valid UTF-8. The first draft was:
+"I spent my last percent on the low-battery warning — you're
+welcome, it was very informative." (93 characters).
+
+I ran that draft once and confirmed it wrote a valid 93-character
+line, then revised main.py in-session: I replaced the flat polite
+closer with a second turn — "dying to tell you I'm dying is the
+most on-brand thing I've ever done." The revision keeps the fresh
+angle (the low-battery warning itself ate the last percent, so the
+warning is what killed the laptop) and the laptop's own voice, but
+adds the comic turn: the machine is proud of dying performatively.
+No clichés were used: no charging cable, no save-your-work, no
+update gag, no tabs, no resignation letter.
+
+How it was verified
+-------------------
+- Ran main.py twice into /tmp/mf-out-one-percent-excuse/; both runs
+  produced byte-identical entry.txt (sha256
+  a6b03506a71ea6ade1f7883006461588439ddac8da231c00aeb669c75f6f9d5e).
+- Final line: 123 characters (125 bytes including the trailing
+  newline).
+- Grader-like run: ran main.py as user 65534 (nobody) with the repo
+  directory read-only, an empty world-writable output directory and
+  a 10-second limit (setpriv --reuid=65534 --regid=65534
+  --clear-groups timeout 10 python3 main.py); it exited 0 and
+  produced byte-identical output (same sha256).
+- main.py asserts the gate conditions itself (length, non-whitespace,
+  single line, valid UTF-8) before writing.
